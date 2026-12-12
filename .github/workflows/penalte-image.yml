@@ -51,6 +51,8 @@ jobs:
           path.write_text(yaml.safe_dump(data))
           PY
           docker run --rm -v "$RUNNER_TEMP/mas.yaml:/config.yaml:ro" "$IMAGE:$version" config check --config /config.yaml
+          docker run --rm -v "$RUNNER_TEMP/mas.yaml:/config.yaml:ro" "$IMAGE:$version" config dump --config /config.yaml \
+            | /usr/bin/python3 -c 'import sys, yaml; assert yaml.safe_load(sys.stdin)["account"]["reauthentication_provider"] == "01HFRQFT5QFMJFGF01P7JAV2ME"'
       - name: Push the tested image
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
