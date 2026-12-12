@@ -2,6 +2,9 @@ name: PENALTE MAS image
 on:
   push:
     branches: [penalte]
+    paths-ignore:
+      - '.github/workflows/penalte-upstream.yml'
+      - 'PENALTE.md'
   workflow_dispatch:
     inputs:
       version:
