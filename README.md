@@ -1,5 +1,7 @@
 # Matrix Authentication Service
 
+This is the PENALTE fork. See [fork maintenance and images](PENALTE.md) and [fresh upstream sign-in](docs/setup/sso.md#require-a-new-upstream-sign-in-for-each-client-login) for the changes on the `penalte` branch. The documentation site linked below describes upstream MAS.
+
 MAS (Matrix Authentication Service) is a user management and authentication service for [Matrix](https://matrix.org/) homeservers, written and maintained by [Element](https://element.io/). You can directly run and manage the source code in this repository, available under an AGPL license (or alternatively under a commercial license from Element). Support is not provided by Element unless you have a subscription.
 
 It has been created to support the migration of Matrix to a next-generation of auth APIs per [MSC3861](https://github.com/matrix-org/matrix-doc/pull/3861).
@@ -39,7 +41,7 @@ We recommend using the [Docker image](https://element-hq.github.io/matrix-authen
 ## 📖 Translations
 
 Matrix Authentication Service is available in multiple languages.
-Anyone can contribute to translations through [Localazy](https://localazy.com/element-matrix-authentication-service/).
+Anyone can contribute to translations through [Localazy](https://localazy.com/p/matrix-authentication-service).
 
 ## 🏗️ Contributing
 

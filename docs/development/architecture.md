@@ -27,9 +27,9 @@ This includes:
  - [`mas-email`][mas-email]: High-level email sending abstraction
  - [`mas-handlers`][mas-handlers]: Main HTTP application logic
  - [`mas-iana`][mas-iana]: Auto-generated enums from IANA registries
- - [`mas-iana-codegen`][mas-iana-codegen]: Code generator for the `mas-iana` crate
+ - `mas-iana-codegen`: Code generator for the `mas-iana` crate
  - [`mas-jose`][mas-jose]: JWT/JWS/JWE/JWK abstraction
- - [`mas-static-files`][mas-static-files]: Frontend static files (CSS/JS). Includes some frontend tooling
+ - [`mas-spa`][mas-spa] serves single-page apps built with Vite.
  - [`mas-storage`][mas-storage]: Abstraction of the storage backends
  - [`mas-storage-pg`][mas-storage-pg]: Storage backend implementation for a PostgreSQL database
  - [`mas-tasks`][mas-tasks]: Asynchronous task runner and scheduler
@@ -40,11 +40,10 @@ This includes:
 [mas-email]: ../rustdoc/mas_email/index.html
 [mas-handlers]: ../rustdoc/mas_handlers/index.html
 [mas-iana]: ../rustdoc/mas_iana/index.html
-[mas-iana-codegen]: ../rustdoc/mas_iana_codegen/index.html
 [mas-jose]: ../rustdoc/mas_jose/index.html
-[mas-static-files]: ../rustdoc/mas_static_files/index.html
+[mas-spa]: ../rustdoc/mas_spa/index.html
 [mas-storage]: ../rustdoc/mas_storage/index.html
-[mas-storage-pg]: ../rustdoc/mas_storage/index.html
+[mas-storage-pg]: ../rustdoc/mas_storage_pg/index.html
 [mas-tasks]: ../rustdoc/mas_tasks/index.html
 [oauth2-types]: ../rustdoc/oauth2_types/index.html
 

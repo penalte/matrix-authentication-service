@@ -478,7 +478,7 @@ upstream_oauth2:
 
 ### GitLab
 
-1. Create a [new application](https://gitlab.com/profile/applications).
+1. Create a [new application](https://docs.gitlab.com/integration/oauth_provider/).
 2. Add the `openid` scope. Optionally add the `profile` and `email` scope if you want to import the user's name and email.
 3. Add this Callback URL: `https://<auth-service-domain>/upstream/callback/<id>`
 
