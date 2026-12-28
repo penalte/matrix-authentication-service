@@ -105,7 +105,7 @@ The following additional resources are available, although it is recommended to 
 Configure how to connect to the PostgreSQL database.
 
 MAS must not be connected to a database pooler (such as pgBouncer or pgCat) when it is configured in transaction pooling mode.
-See [the relevant section of the database page](database.md#a-warning-about-database-pooling-software) for more information.
+See [the relevant section of the database page](../setup/database.md#a-warning-about-database-pooling-software) for more information.
 
 ```yaml
 database:
@@ -358,6 +358,11 @@ Configuration related to account management
 
 ```yaml
 account:
+  # Require a fresh upstream OIDC transaction before approving an OAuth
+  # authorization or a compatibility SSO login. Set this to the ID of an
+  # enabled upstream provider. Defaults to unset.
+  #reauthentication_provider: "01HFRQFT5QFMJFGF01P7JAV2ME"
+
   # Whether users are allowed to change their email addresses.
   #
   # Defaults to `true`.

@@ -9,7 +9,7 @@ It mainly includes:
  - the encryption key used to encrypt fields in the database and cookies, set in the [`secrets.encryption`](../reference/configuration.md#secrets) section
  - a shared secret between the service and the homeserver, set in the [`matrix.secret`](../reference/configuration.md#matrix) section
 
-Although it is possible to generate these secrets manually, it is strongly recommended to use the [`config generate`](../reference/cli/config.md#config-generate) command to generate a configuration file with unique secrets and keys.
+Although it is possible to generate these secrets manually, it is strongly recommended to use the [`config generate`](../reference/cli/config.md) command to generate a configuration file with unique secrets and keys.
 
 ```sh
 mas-cli config generate > config.yaml
@@ -56,7 +56,7 @@ mas-cli config dump
 ## Configuration schema
 
 The configuration file is validated against a JSON schema, which can be found [here](../config.schema.json).
-Many [tools in text editors](https://json-schema.org/implementations.html#editors) can use this schema to provide autocompletion and validation.
+Many [tools in text editors](https://json-schema.org/tools) can use this schema to provide autocompletion and validation.
 
 ## Syncing the configuration file with the database
 

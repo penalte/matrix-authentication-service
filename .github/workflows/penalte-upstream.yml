@@ -1,0 +1,40 @@
+name: Check upstream MAS releases
+on:
+  schedule:
+    - cron: '21 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  update:
+    if: github.repository == 'penalte/matrix-authentication-service' && github.ref == 'refs/heads/penalte'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - name: Propose the newest stable release for review
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          upstream=element-hq/matrix-authentication-service
+          tag=$(gh api "repos/$upstream/releases/latest" --jq .tag_name)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          git fetch --no-tags "https://github.com/$upstream.git" "refs/tags/$tag"
+          sha=$(git rev-parse 'FETCH_HEAD^{commit}')
+          if git merge-base --is-ancestor "$sha" HEAD; then
+            echo "Already includes $tag"
+            exit 0
+          fi
+          branch="updates/mas-$tag"
+          if [[ -n $(gh pr list --repo "$GITHUB_REPOSITORY" --base penalte --head "$branch" --state all --json number --jq '.[0].number // empty') ]]; then
+            exit 0
+          fi
+          git push origin "$sha:refs/heads/$branch"
+          gh pr create --repo "$GITHUB_REPOSITORY" --base penalte --head "$branch" --draft \
+            --title "Update MAS to $tag" \
+            --body "Review https://github.com/$upstream/releases/tag/$tag. Resolve conflicts on the update branch and run CI before merging. Preserve the PENALTE patch and workflows."
